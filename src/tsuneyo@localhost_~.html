@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>tsuneyo@localhost:~</title>
+    <link rel="icon" href="./icon/terminal.svg" type="image/svg+xml">
+	<style>
+		:root {
+			--bg: #eef1f4;
+			--fg: #22262e;
+			--dim: #6b7280;
+			--accent: #b4541a;
+			--rule: #c5ccd5;
+			box-sizing: border-box;
+			padding-top: env(safe-area-inset-top, 0px);
+			padding-bottom: env(safe-area-inset-bottom, 0px);
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root:not([data-theme="light"]) {
+				color-scheme: dark;
+				--bg: #1a1d23;
+				--fg: #d6dce6;
+				--dim: #7d8696;
+				--accent: #e5b567;
+				--rule: #343a45;
+			}
+		}
+
+		:root[data-theme="dark"] {
+			color-scheme: dark;
+			--bg: #1a1d23;
+			--fg: #d6dce6;
+			--dim: #7d8696;
+			--accent: #e5b567;
+			--rule: #343a45;
+		}
+
+		html {
+			scroll-padding-top: env(safe-area-inset-top, 0px);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--fg);
+			font: 15px/1.65 "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+		}
+
+		main {
+			max-width: 68ch;
+			margin: 0 auto;
+			padding: 28px 18px 56px;
+		}
+
+		pre {
+			margin: 0;
+			font: inherit;
+			overflow-x: auto;
+			white-space: pre;
+		}
+
+		a {
+			color: var(--accent);
+			text-decoration: none;
+			border-bottom: 1px dashed var(--accent);
+		}
+
+		a:hover,
+		a:focus-visible {
+			background: var(--accent);
+			color: var(--bg);
+			outline: none;
+		}
+
+		.dim {
+			color: var(--dim);
+		}
+
+		.acc {
+			color: var(--accent);
+		}
+
+		.logo {
+			color: var(--accent);
+			line-height: 1.2;
+			margin: 18px 0 6px;
+			font-size: 14px;
+		}
+
+		section {
+			margin-top: 34px;
+		}
+
+		h2 {
+			font: inherit;
+			margin: 0 0 8px;
+			color: var(--accent);
+		}
+
+		p {
+			margin: 0 0 10px;
+		}
+
+		.cursor {
+			display: inline-block;
+			width: 0.6em;
+			height: 1.1em;
+			background: var(--accent);
+			vertical-align: text-bottom;
+			animation: blink 1.1s steps(1) infinite;
+		}
+
+		section {
+			animation: rise .6s ease-out both;
+			animation-delay: calc(150ms + var(--i, 0) * 130ms);
+		}
+
+		@keyframes rise {
+			from {
+				opacity: 0;
+				transform: translateY(8px);
+			}
+		}
+
+		.logo {
+			cursor: default;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			section {
+				animation: none;
+			}
+		}
+
+		@keyframes blink {
+			50% {
+				opacity: 0;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.cursor {
+				animation: none;
+			}
+		}
+
+		button {
+			font: inherit;
+			color: var(--dim);
+			background: none;
+			border: 0;
+			padding: 0;
+			cursor: pointer;
+		}
+
+		button:hover,
+		button:focus-visible {
+			color: var(--accent);
+			outline: none;
+		}
+
+		.top {
+			display: flex;
+			justify-content: space-between;
+			gap: 12px;
+		}
+
+		@media (max-width: 420px) {
+			body {
+				font-size: 13.5px;
+			}
+
+			.logo {
+				font-size: 12px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<main>
+
+		<div class="top dim">
+			<span>tsuneyo@localhost:~</span>
+			<span id="clock" class="dim"></span>
+			<button id="theme" type="button" aria-label="Toggle light and dark theme">[ theme ]</button>
+		</div>
+
+		<pre class="logo" aria-label="TSUNEYO">+-------------------+
+|   T S U N E Y O   |
++-------------------+</pre>
+
+		<pre class="dim">+--------------------------------------+
+| software, small tools, quiet systems |
++--------------------------------------+</pre>
+
+		<section>
+			<p><span class="acc">$</span> <span id="typed" aria-live="off"></span><span class="cursor"
+					aria-hidden="true"></span></p>
+			<p id="whoami" hidden>Tsuneyo — developer who likes plain text, small programs and slow mornings. I write
+				about what I learn.</p>
+			<noscript>
+				<p>Tsuneyo — developer who likes plain text, small programs and slow mornings. I write about what I
+					learn.</p>
+			</noscript>
+		</section>
+
+		<section>
+			<h2>## about</h2>
+			<pre>name     : Tsuneyo
+location : somewhere with good coffee
+editor   : vs code / intellij idea / pycharm
+shell    : powershell in windows terminal
+status   : open to interesting problems</pre>
+		</section>
+
+		<section>
+			<h2>## projects</h2>
+			<pre id="tree">https://github.com/NirTcina/
+├── <a href="https://github.com/NirTcina/licenses-list-static-webpage">oss-license-catalog</a>    webpage for browsing oss licenses
+├── <a href="https://github.com/NirTcina/JavaFXScientificCalculator">scical</a>                 my scientific calculator
+└── <a href="https://github.com/NirTcina/me@tsuneyo">me@tsuneyo</a>             my personal webpage</pre>
+		</section>
+
+		<section>
+			<h2>## stack</h2>
+			<pre id="stack">js    [██████░░░░] 60%
+java  [███░░░░░░░] 30%
+css   [▌░░░░░░░░░]  5%
+html  [|░░░░░░░░░]  1%
+.../</pre>
+		</section>
+
+		<section>
+			<h2>## contact</h2>
+			<pre>mail    <a href="mailto:dev@tsuneyo.tech">dev@tsuneyo.tech</a>
+web     <a href="https://me.tsuneyo.tech">me.tsuneyo.tech</a></pre>
+		</section>
+
+		<section>
+			<pre class="dim">-----------------------------------------------
+ (c) 2026 tsuneyo · built by hand · no trackers
+-----------------------------------------------</pre>
+		</section>
+
+	</main>
+
+	<script>
+		(function () {
+			var cmd = "whoami";
+			var out = document.getElementById("typed");
+			var reveal = document.getElementById("whoami");
+			var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+			if (reduce) { out.textContent = cmd; reveal.hidden = false; }
+			else {
+				var i = 0;
+				(function tick() {
+					out.textContent = cmd.slice(0, ++i);
+					if (i < cmd.length) setTimeout(tick, 110);
+					else setTimeout(function () { reveal.hidden = false; }, 250);
+				})();
+			}
+			var clock = document.getElementById("clock");
+			function tickClock() { clock.textContent = new Date().toLocaleTimeString([], { hour12: false }); }
+			tickClock(); setInterval(tickClock, 1000);
+			if (!reduce) {
+				document.querySelectorAll("section").forEach(function (s, n) { s.style.setProperty("--i", n); });
+				var logo = document.querySelector(".logo"), finalText = logo.textContent, glyphs = "01#$%&*+<>/=~?", busy = false;
+				function decode() {
+					if (busy) return; busy = true;
+					var f = 0, total = 24;
+					(function step() {
+						var settled = Math.floor(f / total * finalText.length), out = "";
+						for (var j = 0; j < finalText.length; j++) {
+							var c = finalText[j];
+							out += (j < settled || !/[A-Z]/.test(c)) ? c : glyphs[Math.floor(Math.random() * glyphs.length)];
+						}
+						logo.textContent = out;
+						if (++f <= total) setTimeout(step, 40); else { logo.textContent = finalText; busy = false; }
+					})();
+				}
+				decode(); logo.addEventListener("mouseenter", decode); logo.addEventListener("click", decode);
+				var stack = document.getElementById("stack"), orig = stack.textContent;
+				function paint(k) {
+					stack.textContent = orig.replace(/\[([^\]]{10})\]/g, function (m, b) { return "[" + b.slice(0, k) + "░░░░░░░░░░".slice(k) + "]"; });
+				}
+				if ("IntersectionObserver" in window) {
+					paint(0);
+					var io = new IntersectionObserver(function (e) {
+						if (!e[0].isIntersecting) return;
+						io.disconnect();
+						var k = 0;
+						(function s() { paint(k); if (k++ < 10) setTimeout(s, 80); })();
+					}, { threshold: 0.6 });
+					io.observe(stack);
+				}
+			}
+			var root = document.documentElement;
+			if (!reduce) {
+				var tree = document.getElementById("tree"), tl = tree.innerHTML.split("\n");
+				if ("IntersectionObserver" in window) {
+					tree.style.minHeight = tree.offsetHeight + "px";
+					tree.innerHTML = "";
+					var tio = new IntersectionObserver(function (e) {
+						if (!e[0].isIntersecting) return;
+						tio.disconnect();
+						var n = 0;
+						(function s() { tree.innerHTML = tl.slice(0, ++n).join("\n"); if (n < tl.length) setTimeout(s, 260); })();
+					}, { threshold: 0.6 });
+					tio.observe(tree);
+				}
+				var cv = document.createElement("canvas");
+				cv.setAttribute("aria-hidden", "true");
+				cv.style.cssText = "position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; pointer-events:none";
+				document.body.appendChild(cv);
+				var cx = cv.getContext("2d"), cw = 16, rh = 18, drops = [], W = 0, H = 0, chars = "01<>/{}[]#$_=";
+				function size() {
+					var dpr = window.devicePixelRatio || 1;
+					W = window.innerWidth; H = window.innerHeight;
+					cv.width = W * dpr; cv.height = H * dpr;
+					cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+					cx.font = "13px ui-monospace, Menlo, Consolas, monospace";
+					drops = [];
+					for (var x = 0; x < W / cw; x++) if (Math.random() < 0.3) drops.push({ x: x * cw, y: -Math.floor(Math.random() * 30) });
+				}
+				function rain() {
+					cx.clearRect(0, 0, W, H);
+					cx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--dim").trim() || "#888";
+					drops.forEach(function (d) {
+						for (var t = 0; t < 7; t++) {
+							var row = d.y - t;
+							if (row < 0) continue;
+							cx.globalAlpha = 0.2 * (1 - t / 7);
+							cx.fillText(chars[Math.floor(Math.random() * chars.length)], d.x, row * rh);
+						}
+						if (++d.y * rh - 7 * rh > H) d.y = -Math.floor(Math.random() * 30);
+					});
+				}
+				size(); window.addEventListener("resize", size);
+				setInterval(rain, 110);
+			}
+			if (!reduce) {
+				var bio = reveal.textContent, ci = 0;
+				var cmds = [
+					["whoami", function () { return bio; }],
+					["cat motto.txt", function () { return "keep it plain. keep it small. ship it."; }],
+					["uptime", function () { return "up since 2026, load average: coffee"; }],
+					["date", function () { return new Date().toString().slice(0, 24); }]
+				];
+				var cycle = function () {
+					ci = (ci + 1) % cmds.length;
+					var cur = out.textContent, target = cmds[ci][0];
+					reveal.style.visibility = "hidden";
+					function typeIn(n) {
+						if (n <= target.length) { out.textContent = target.slice(0, n); setTimeout(function () { typeIn(n + 1); }, 80); }
+						else { reveal.textContent = cmds[ci][1](); reveal.style.visibility = "visible"; setTimeout(cycle, 5000); }
+					}
+					(function erase() {
+						if (cur.length) { cur = cur.slice(0, -1); out.textContent = cur; setTimeout(erase, 35); }
+						else typeIn(0);
+					})();
+				};
+				setTimeout(function () { reveal.style.minHeight = reveal.offsetHeight + "px"; cycle(); }, 6000);
+			}
+			document.getElementById("theme").addEventListener("click", function () {
+				var dark = root.getAttribute("data-theme") === "dark" ||
+					(!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+				root.setAttribute("data-theme", dark ? "light" : "dark");
+			});
+		})();
+	</script>
+</body>
+
+</html>
