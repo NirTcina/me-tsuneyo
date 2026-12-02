@@ -52,7 +52,7 @@ python3 -m http.server 8000
 
 It is a static page, so any static host works (GitHub Pages, Netlify, Cloudflare Pages, a plain web server). Upload `tsuneyo@localhost_~.html` as the site root.
 
-这是个静态页面，所有静态托管服务器都可以用（GitHub Pages、Netlify、Cloudflare、Pages、普通 Web 服务器等）。将 `tsuneyo@localhost_~.html` 上传为站点根目录就行。
+这是个静态页面，所有静态托管服务器都可以用（GitHub Pages、Netlify、Cloudflare Pages、普通 Web 服务器等）。将 `tsuneyo@localhost_~.html` 上传为站点根目录就行。
 
 ## Customization / 自定义
 
